@@ -35,7 +35,7 @@ export default async function ToolPage({ params }: { params: { id: string } }) {
           <div className="flex items-center justify-between">
             <Link href="/" className="flex items-center space-x-2">
               <Building2 className="h-8 w-8 text-blue-600 dark:text-blue-400" />
-              <span className="text-2xl font-bold text-gray-900 dark:text-white">Digital Blueprint</span>
+              <span className="text-2xl font-bold text-gray-900 dark:text-white">Constructive Blueprint</span>
             </Link>
             <nav className="hidden md:flex items-center space-x-6">
               <Link href="/" className="text-gray-600 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white">

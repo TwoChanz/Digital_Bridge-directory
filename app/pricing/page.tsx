@@ -2,6 +2,7 @@
 
 import { useState } from "react"
 import { Check, Building2, Star, Crown, ArrowRight } from "lucide-react"
+import { CONTACT_EMAIL } from "@/lib/site"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
@@ -120,7 +121,7 @@ export default function PricingPage() {
           <div className="flex items-center justify-between">
             <Link href="/" className="flex items-center space-x-2">
               <Building2 className="h-8 w-8 text-blue-600" />
-              <span className="text-2xl font-bold">Digital Blueprint</span>
+              <span className="text-2xl font-bold">Constructive Blueprint</span>
             </Link>
             <nav className="hidden md:flex items-center space-x-6">
               <Link href="/categories" className="text-gray-600 hover:text-gray-900">
@@ -144,7 +145,7 @@ export default function PricingPage() {
             Choose Your <span className="text-blue-600">Visibility Plan</span>
           </h1>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto mb-8">
-            Get your construction technology tool in front of thousands of potential customers. From basic listings to
+            Get your construction technology tool in front of construction professionals. From basic listings to
             premium sponsored placements, we have a plan that fits your needs.
           </p>
 
@@ -235,35 +236,6 @@ export default function PricingPage() {
           ))}
         </div>
 
-        {/* Stats Section */}
-        <div className="bg-blue-50 rounded-2xl p-8 mb-16">
-          <div className="text-center mb-8">
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">Join Successful Construction Tech Companies</h2>
-            <p className="text-gray-600">
-              Companies using Digital Blueprint see significant increases in leads and brand visibility
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-4 gap-8 text-center">
-            <div>
-              <div className="text-3xl font-bold text-blue-600 mb-2">500+</div>
-              <div className="text-gray-600">Listed Tools</div>
-            </div>
-            <div>
-              <div className="text-3xl font-bold text-blue-600 mb-2">50K+</div>
-              <div className="text-gray-600">Monthly Visitors</div>
-            </div>
-            <div>
-              <div className="text-3xl font-bold text-blue-600 mb-2">85%</div>
-              <div className="text-gray-600">Lead Increase</div>
-            </div>
-            <div>
-              <div className="text-3xl font-bold text-blue-600 mb-2">24h</div>
-              <div className="text-gray-600">Average Response</div>
-            </div>
-          </div>
-        </div>
-
         {/* FAQ Section */}
         <div className="max-w-3xl mx-auto">
           <h2 className="text-3xl font-bold text-center text-gray-900 mb-12">Frequently Asked Questions</h2>
@@ -286,8 +258,8 @@ export default function PricingPage() {
           <h2 className="text-2xl font-bold text-gray-900 mb-4">Ready to Get Started?</h2>
           <p className="text-gray-600 mb-8">
             Have questions? Contact our team at{" "}
-            <a href="mailto:hello@digitalblueprint.com" className="text-blue-600 hover:underline">
-              hello@digitalblueprint.com
+            <a href={`mailto:${CONTACT_EMAIL}`} className="text-blue-600 hover:underline">
+              {CONTACT_EMAIL}
             </a>
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">

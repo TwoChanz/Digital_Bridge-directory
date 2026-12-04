@@ -2,7 +2,6 @@ import {
   Search,
   Plus,
   TrendingUp,
-  Users,
   Wrench,
   Building2,
   DrillIcon as Drone,
@@ -28,31 +27,6 @@ const iconMap: Record<string, any> = {
   Wrench,
 }
 
-const blogPosts = [
-  {
-    title: "Top 5 Scan-to-BIM Platforms for 2025",
-    excerpt: "Compare the leading reality capture to BIM conversion tools and find the best fit for your workflow.",
-    category: "BIM Software",
-    readTime: "8 min read",
-    image: "/placeholder.svg?height=200&width=300",
-  },
-  {
-    title: "Best BIM Tools for Small Firms",
-    excerpt:
-      "Affordable BIM solutions that don't compromise on features for smaller architecture and engineering firms.",
-    category: "BIM Software",
-    readTime: "6 min read",
-    image: "/placeholder.svg?height=200&width=300",
-  },
-  {
-    title: "Reality Capture Workflows: RC vs NeRF",
-    excerpt: "Understanding the differences between traditional reality capture and Neural Radiance Fields.",
-    category: "Drone Mapping",
-    readTime: "10 min read",
-    image: "/placeholder.svg?height=200&width=300",
-  },
-]
-
 export default async function HomePage() {
   // Fetch real data from Supabase
   const categories = await getCategories()
@@ -71,7 +45,7 @@ export default async function HomePage() {
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-2">
               <Building2 className="h-8 w-8 text-blue-600 dark:text-blue-400" />
-              <span className="text-2xl font-bold text-gray-900 dark:text-white">Digital Blueprint</span>
+              <span className="text-2xl font-bold text-gray-900 dark:text-white">Constructive Blueprint</span>
             </div>
             <nav className="hidden md:flex items-center space-x-6">
               <Link
@@ -106,6 +80,7 @@ export default async function HomePage() {
         </div>
       </header>
 
+      <main id="main">
       {/* Hero Section */}
       <section className="bg-gradient-to-br from-blue-50 to-indigo-100 dark:from-gray-900 dark:to-gray-800 py-16">
         <div className="container mx-auto px-4 text-center">
@@ -114,8 +89,8 @@ export default async function HomePage() {
             <span className="text-blue-600 dark:text-blue-400"> Digital Construction</span> Tools
           </h1>
           <p className="text-xl text-gray-600 dark:text-gray-300 mb-8 max-w-3xl mx-auto">
-            Find, compare, and choose from hundreds of construction technology tools and services. From BIM software to
-            drone mapping, we've got you covered.
+            Find, compare, and choose construction technology tools and services. From BIM software to drone
+            mapping, we've got you covered.
           </p>
 
           {/* Search Bar */}
@@ -135,17 +110,15 @@ export default async function HomePage() {
 
           {/* Stats */}
           <div className="flex justify-center space-x-8 text-sm text-gray-600 dark:text-gray-400">
+            {featuredTools.length > 0 ? (
+              <div className="flex items-center">
+                <Wrench className="h-4 w-4 mr-1" aria-hidden="true" />
+                <span>{featuredTools.length} tools listed</span>
+              </div>
+            ) : null}
             <div className="flex items-center">
-              <Wrench className="h-4 w-4 mr-1" />
-              <span>{featuredTools.length}+ Tools</span>
-            </div>
-            <div className="flex items-center">
-              <Users className="h-4 w-4 mr-1" />
-              <span>10K+ Users</span>
-            </div>
-            <div className="flex items-center">
-              <TrendingUp className="h-4 w-4 mr-1" />
-              <span>Updated Daily</span>
+              <TrendingUp className="h-4 w-4 mr-1" aria-hidden="true" />
+              <span>Hand-reviewed listings</span>
             </div>
           </div>
         </div>
@@ -286,62 +259,12 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Blog Section */}
-      <section className="py-16 dark:bg-gray-900">
-        <div className="container mx-auto px-4">
-          <div className="flex justify-between items-center mb-12">
-            <div>
-              <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-4">Latest Insights</h2>
-              <p className="text-gray-600 dark:text-gray-300">Expert guides and industry analysis</p>
-            </div>
-            <Button
-              variant="outline"
-              asChild
-              className="dark:border-gray-600 dark:text-gray-300 dark:hover:bg-gray-700 dark:hover:text-white hover:bg-gray-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500"
-            >
-              <Link href="/blog">View All Posts</Link>
-            </Button>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {blogPosts.map((post, index) => (
-              <Card
-                key={index}
-                className="hover:shadow-lg transition-shadow dark:bg-gray-800 dark:border-gray-700 dark:hover:shadow-xl"
-              >
-                <div className="aspect-video overflow-hidden rounded-t-lg">
-                  <img src={post.image || "/placeholder.svg"} alt={post.title} className="w-full h-full object-cover" />
-                </div>
-                <CardHeader>
-                  <div className="flex items-center justify-between mb-2">
-                    <Badge variant="outline" className="dark:border-gray-600 dark:text-gray-300">
-                      {post.category}
-                    </Badge>
-                    <span className="text-xs text-gray-500 dark:text-gray-400">{post.readTime}</span>
-                  </div>
-                  <CardTitle className="text-lg leading-tight dark:text-white">{post.title}</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <CardDescription className="dark:text-gray-400">{post.excerpt}</CardDescription>
-                  <Button
-                    variant="ghost"
-                    className="mt-4 p-0 h-auto font-medium text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300"
-                  >
-                    Read More →
-                  </Button>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* CTA Section */}
       <section className="py-16 bg-blue-600 dark:bg-blue-800 text-white">
         <div className="container mx-auto px-4 text-center">
           <h2 className="text-3xl font-bold mb-4">Ready to List Your Tool?</h2>
           <p className="text-xl mb-8 text-blue-100 dark:text-blue-200 max-w-2xl mx-auto">
-            Join hundreds of construction technology companies reaching thousands of potential customers
+            Get your construction technology tool in front of construction professionals
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button
@@ -366,6 +289,8 @@ export default async function HomePage() {
         </div>
       </section>
 
+      </main>
+
       {/* Footer */}
       <footer className="bg-gray-900 dark:bg-black text-white py-12">
         <div className="container mx-auto px-4">
@@ -373,10 +298,10 @@ export default async function HomePage() {
             <div>
               <div className="flex items-center space-x-2 mb-4">
                 <Building2 className="h-6 w-6" />
-                <span className="text-xl font-bold">Digital Blueprint</span>
+                <span className="text-xl font-bold">Constructive Blueprint</span>
               </div>
               <p className="text-gray-400 dark:text-gray-500">
-                Digital Blueprint — Mapping the Future of Construction Technology
+                Constructive Blueprint — Mapping the Future of Construction Technology
               </p>
             </div>
             <div>

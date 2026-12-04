@@ -4,6 +4,7 @@ import type React from "react"
 
 import { useState } from "react"
 import { Upload, Building2, Plus, X, Crown } from "lucide-react"
+import { CONTACT_EMAIL } from "@/lib/site"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -179,8 +180,8 @@ export default function SubmitToolPage({ searchParams }: { searchParams: { plan?
               <div className="text-sm text-gray-500">
                 <p>
                   Questions? Contact us at{" "}
-                  <a href="mailto:support@constructtech.com" className="text-blue-600 hover:underline">
-                    support@constructtech.com
+                  <a href={`mailto:${CONTACT_EMAIL}`} className="text-blue-600 hover:underline">
+                    {CONTACT_EMAIL}
                   </a>
                 </p>
               </div>
@@ -219,8 +220,7 @@ export default function SubmitToolPage({ searchParams }: { searchParams: { plan?
           <div className="text-center mb-8">
             <h1 className="text-3xl font-bold text-gray-900 mb-4">Submit Your Construction Tool</h1>
             <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-              Join hundreds of construction technology companies and reach thousands of potential customers. All
-              submissions are reviewed by our team before going live.
+              List your construction technology tool. All submissions are reviewed by our team before going live.
             </p>
           </div>
 
