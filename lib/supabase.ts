@@ -10,7 +10,17 @@ if (!supabaseUrl || !supabaseAnonKey) {
   )
 }
 
-export const supabase = createClient(supabaseUrl, supabaseAnonKey)
+/** True when both Supabase settings are present. */
+export const isSupabaseConfigured = Boolean(supabaseUrl && supabaseAnonKey)
+
+// createClient() throws on an empty URL, and that throw stops `next build`
+// (for example in a Vercel Preview build without the Supabase settings).
+// With a placeholder the build continues: queries fail, the helpers in
+// lib/tools.ts catch the error and return empty data.
+export const supabase = createClient(
+  supabaseUrl || 'http://127.0.0.1:54321',
+  supabaseAnonKey || 'supabase-anon-key-not-set'
+)
 
 // Type definitions for database tables (using UUIDs)
 export type Tool = {
