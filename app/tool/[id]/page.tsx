@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation"
-import { Star, Globe, CheckCircle, Building2, ExternalLink } from "lucide-react"
+import { Star, Globe, CheckCircle, Building2, ExternalLink, Box } from "lucide-react"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
@@ -9,6 +9,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { getTool, getTools } from "@/lib/tools"
 import ThemeToggle from "@/components/ThemeToggle"
 import ToolViewTracker from "@/components/ToolViewTracker"
+import { getSamplesForTool } from "@/lib/scan-samples"
 
 export default async function ToolPage({ params }: { params: { id: string } }) {
   // Fetch tool data from Supabase
@@ -23,6 +24,9 @@ export default async function ToolPage({ params }: { params: { id: string } }) {
   const similarTools = allTools
     .filter(t => t.category?.id === tool.category?.id && t.id !== tool.id)
     .slice(0, 3)
+
+  // "See an example": only when Six1Five published a scan made with this tool.
+  const exampleScan = getSamplesForTool(tool.slug)[0]
 
   return (
     <div className="min-h-screen bg-background">
@@ -40,6 +44,9 @@ export default async function ToolPage({ params }: { params: { id: string } }) {
             <nav className="hidden md:flex items-center space-x-6">
               <Link href="/" className="text-gray-600 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white">
                 Categories
+              </Link>
+              <Link href="/scan-viewer" className="text-gray-600 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white">
+                Scan Viewer
               </Link>
               <Link href="/blog" className="text-gray-600 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white">
                 Blog
@@ -135,6 +142,14 @@ export default async function ToolPage({ params }: { params: { id: string } }) {
                 <Button size="lg" variant="outline" className="dark:border-gray-600 dark:text-gray-300">
                   Request Demo
                 </Button>
+                {exampleScan && (
+                  <Button size="lg" variant="outline" asChild className="dark:border-gray-600 dark:text-gray-300">
+                    <Link href={`/scan-viewer/${exampleScan.slug}`}>
+                      <Box className="h-5 w-5 mr-2" />
+                      See an example
+                    </Link>
+                  </Button>
+                )}
               </div>
             </div>
           </div>
